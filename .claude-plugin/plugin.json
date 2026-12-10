@@ -1,0 +1,6 @@
+{
+  "name": "soferdani-skills",
+  "version": "0.1.0",
+  "description": "Four small skills for builders who run AI agents on a markdown notes vault: lean canvas, people coach, technical pricing, directive sweep.",
+  "author": { "name": "Dani Sofer" }
+}

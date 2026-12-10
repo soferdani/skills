@@ -1,0 +1,14 @@
+{
+  "name": "soferdani-skills",
+  "owner": {
+    "name": "Dani Sofer"
+  },
+  "plugins": [
+    {
+      "name": "soferdani-skills",
+      "source": "./",
+      "description": "Four small skills and one agent-rules template for people who run AI agents on a markdown notes vault: lean canvas, people coach, technical pricing, directive sweep."
+    }
+  ],
+  "description": "Skills for builders who run AI agents on a markdown notes vault."
+}
