@@ -28,6 +28,12 @@ Postgres with `jsonb` covers most "we need flexible schema" cases. A second data
 - Give every write that a client can retry an **idempotency key**, so a retry does not charge twice.
 - Write a test with two requests at the same time.
 
+**Writes to outside systems** (a CRM, an email, a payment) have no shared transaction with your database. A crash between "write outside" and "record it" causes a duplicate on retry. Guard:
+
+1. **Claim before act:** insert a row with a unique key (`flow + external id`) and status `claimed`, *before* the outside write.
+2. **Leave a marker** in the outside system (for example the source message id in a hidden column). Before you create, search for the marker.
+3. A claim that is old and not `done` goes to a human, never to an automatic retry.
+
 ## 4. Indexes
 
 - Add an index for each of the top queries (by how often they run). Check each one with `EXPLAIN`.
@@ -98,6 +104,7 @@ Add one only when the main database cannot do the job at the needed size:
 | AI-written code | Small pull requests; tests required; human or second-agent review; the build plan forbids components outside the design |
 | Outside service is slow or down | Timeouts, retries with backoff, a circuit breaker, a queue in front |
 | Traffic spike or abuse | Rate limits; a CDN; autoscaling for the stateless app |
+| The scheduler or job runner stops | A watchdog **outside** the system (a dead-man's switch that alerts when the pings stop). A system cannot report its own death |
 
 ## 13. Ship safely
 
@@ -105,3 +112,19 @@ Add one only when the main database cannot do the job at the needed size:
 - Release behind **feature flags** or as a **gradual rollout** (a small share of users first).
 - **Rollback in under 10 minutes**: redeploy the previous version. Database migrations must be backward compatible (expand, migrate, contract) so the old code still runs.
 - **Monitoring** from day one: latency, traffic, errors, saturation, with one alert for each. Logs with a request id. Error tracking.
+
+## 14. Plan limits (free and entry plans)
+
+Small products hit plan limits long before they hit load. Read them from the vendor page on the day. Never quote them from memory.
+
+| Limit | Typical effect | Guard |
+|---|---|---|
+| Database size cap | writes fail or the database goes read-only | retention or roll-up jobs; alert at 70% |
+| Pause when idle | the app is down after a quiet week | a scheduled job keeps it active, plus the outside watchdog |
+| No automatic backups | a bad day loses everything | your own nightly dump, encrypted, plus a monthly restore test |
+| Number of schedules or cron jobs | new flows cannot get a schedule | one dispatcher schedule that fans out |
+| Included credits or minutes | jobs stop when the credit runs out | an alert at 80% of the credit |
+| Non-commercial terms (some free hosting) | a client product breaks the terms | the paid plan from the first paying client |
+| Number of projects | no separate staging database | a staging tenant + shadow mode, written down as a known gap |
+
+Write the upgrade trigger for each limit in the "Scale-up triggers" table.

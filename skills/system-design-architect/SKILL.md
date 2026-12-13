@@ -20,9 +20,9 @@ Method: the main ideas of Martin Kleppmann, *Designing Data-Intensive Applicatio
 
 ## Workflow
 
-1. **Read first.** Look for facts before you ask: the project note, the repo README, `package.json` or other manifests, existing schema files, past experiment notes. Every fact you find is one question less.
+1. **Read first.** Look for facts before you ask: the project note, the repo README, `package.json` or other manifests, existing schema files, past experiment notes. Every fact you find is one question less. **If a brief or design already exists**, its decisions are inputs: do not reopen them. Write only what is missing (numbers, guards, limits, tasks), give new decisions their own prefix (for example S1, S2) so they do not clash with the old ones, and save next to the existing source. Never start a second source of truth.
 2. **Interview in rounds.** Use `references/questions.md`. At most 4 questions per round, one round at a time. Each question has a recommended default, so "I don't know" is a full answer. Use the AskUserQuestion tool when it exists; put the default first and mark it "(Recommended)". Skip any question that the context already answers. Stop when you can decide; you do not need all five rounds.
-3. **Restate the profile.** Show one table: fact, value, source (`user` / `found` / `assumed`). Ask one yes/no: "Is this right?" Fix it, then go on.
+3. **Restate the profile.** Make one table: fact, value, source (`user` / `found` / `assumed`). If more than 3 facts are `assumed`, show it and ask one yes/no: "Is this right?" Otherwise put it in the design doc and go on.
 4. **Do the math.** Back-of-envelope numbers (formulas below). Name the tier.
 5. **Decide.** Walk `references/decision-guide.md` from top to bottom. For each component write **add** or **skip**, and the trigger that would change the answer. Record each real choice as a decision row.
 6. **Draw.** Mermaid diagrams, at most 12 boxes each (see "Diagrams").
@@ -45,6 +45,8 @@ $$\text{peak QPS} = \text{avg QPS} \times \text{peak factor} \quad (\text{defaul
 $$\text{storage per year} = \text{new records per day} \times \text{bytes per record} \times 365 \times \text{copies}$$
 
 Split reads and writes when the mix is known. Round to one significant figure. Show the inputs and mark each one `user`, `found` or `assumed`.
+
+**Check the plan limits too.** For a small product, free and entry plans break long before load does: database size, pausing when idle, no backups, number of schedules, included credits. Read the limits from the vendor's page on the day, and design around them (see `references/decision-guide.md`, section 14).
 
 **Tiers** (starting points only, not facts; a load test on the real stack wins over this table):
 
@@ -84,7 +86,8 @@ Agents follow text literally. They also add things nobody asked for. So the buil
 - gives each task an ID, the files it touches, what it depends on, acceptance criteria and the test that proves it;
 - keeps each task to one pull request and about one day of work;
 - starts with a **walking skeleton**: the thinnest end-to-end path, deployed to staging, before any feature;
-- puts money, inventory and booking logic behind transactions, constraints and idempotency keys, with a test for two requests at the same time.
+- puts money, inventory and booking logic behind transactions, constraints and idempotency keys, with a test for two requests at the same time;
+- gives each task an **owner** when the repo has no-touch areas (for example: core and migrations = the lead; flows = agents).
 
 ## Checklist (write the result into the design doc)
 
@@ -93,6 +96,9 @@ Agents follow text literally. They also add things nobody asked for. So the buil
 - [ ] The design holds 10x today's load. The 100x changes are in "Scale-up triggers", not built.
 - [ ] Each of the top flows has a sequence diagram.
 - [ ] Money, stock and booking writes use transactions, a unique constraint or lock, and idempotency keys.
+- [ ] A write to an outside system (CRM, email, payment) cannot happen twice after a crash or retry.
+- [ ] Something outside the system detects a silent stop (the scheduler cannot report its own death).
+- [ ] The plan limits (size, pausing, backups, schedules, credits) are listed, with the trigger to upgrade.
 - [ ] Indexes exist for the top queries, and each index has a reason.
 - [ ] Backups exist, and a restore test is a task in the build plan.
 - [ ] Rollback takes less than 10 minutes, and the build plan says how.
