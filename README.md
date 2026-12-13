@@ -1,6 +1,6 @@
 # soferdani/skills
 
-Four small skills and one rules template for people who run AI agents on a markdown notes vault.
+Five small skills and one rules template for people who run AI agents on a markdown notes vault.
 
 ## Add it
 
@@ -18,6 +18,7 @@ Four small skills and one rules template for people who run AI agents on a markd
 | `technical-pricing` | Turns vague technical work into a quote: cost floor, pricing model, price options, wording for the client | You must price a project, a retainer or a diagnostic |
 | `people-coach` | Picks 2 or 3 Dale Carnegie principles and writes the exact words to say, plus the sentence to avoid | You must give feedback or have a hard conversation soon |
 | `directive-sweep` | Finds `@claude` instructions you wrote inside notes, does them, marks each one done with a callout | You leave instructions for the agent in your notes |
+| `system-design-architect` | Asks short questions about the product (users, data, money, downtime, team), does the math, and writes a design doc with Mermaid diagrams plus a step-by-step build plan for coding agents | You are about to build an app, or hand one to AI agents, and want the design decided first |
 
 There is also `templates/AGENT_RULES.template.md`. It holds hard rules, a degraded mode for weaker models, and a recovery guide for an agent that works in a git-backed notes vault. Copy it to your vault root and fill in the settings.
 
@@ -53,7 +54,7 @@ Nothing is built yet. You have one guess to test and one email to send.
 
 ## Why these exist
 
-One person built these while running agents daily on a markdown notes vault. Each skill earned its place by being used. The rules template comes from the times an agent did too much, or nothing at all. The Lean Canvas follows Ash Maurya's method. The people coach follows Dale Carnegie's principles. The pricing skill was written with a skill-creator tool and then edited by hand through real quotes.
+One person built these while running agents daily on a markdown notes vault. Each skill earned its place by being used. The rules template comes from the times an agent did too much, or nothing at all. The Lean Canvas follows Ash Maurya's method. The people coach follows Dale Carnegie's principles. The pricing skill was written with a skill-creator tool and then edited by hand through real quotes. The system design skill follows the main ideas of Martin Kleppmann's *Designing Data-Intensive Applications*.
 
 ## License
 
