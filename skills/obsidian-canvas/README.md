@@ -4,6 +4,8 @@ A Claude Code skill (it also works with other AI assistants) that builds **Obsid
 
 You ask for a board. The agent finds your notes, images and pages, lays them out in numbered, color-coded zones with arrows, checks the file and opens it in Obsidian. You don't arrange anything. You only add your own thoughts on top.
 
+The story behind it: [I asked AI for a whiteboard. It kept handing me homework.](https://www.soferdani.com/notes/whiteboard-homework)
+
 ## What it does
 
 - **Layout done for you.** It uses a "project board" pattern: header, numbered zones, an open-decisions zone in red, and a yellow "Your notes" card.
