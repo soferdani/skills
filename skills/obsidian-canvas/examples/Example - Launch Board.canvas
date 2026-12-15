@@ -1,0 +1,207 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 700,
+   "height": 220,
+   "text": "# Office Lunch Boxes\nA catering offer from a small bakery.\n\n_Example board made by the obsidian-canvas skill._",
+   "color": "6"
+  },
+  {
+   "id": "web",
+   "type": "link",
+   "x": 760,
+   "y": 0,
+   "width": 700,
+   "height": 220,
+   "url": "https://jsoncanvas.org"
+  },
+  {
+   "id": "g1",
+   "type": "group",
+   "x": -40,
+   "y": 320,
+   "width": 1540,
+   "height": 560,
+   "label": "1 · How we sell",
+   "color": "2"
+  },
+  {
+   "id": "s0",
+   "type": "text",
+   "x": 0,
+   "y": 380,
+   "width": 330,
+   "height": 170,
+   "text": "**Taste box**\nFree box for one team",
+   "color": "4"
+  },
+  {
+   "id": "s1",
+   "type": "text",
+   "x": 370,
+   "y": 380,
+   "width": 330,
+   "height": 170,
+   "text": "**First order**\n20 boxes, one day",
+   "color": "4"
+  },
+  {
+   "id": "s2",
+   "type": "text",
+   "x": 740,
+   "y": 380,
+   "width": 330,
+   "height": 170,
+   "text": "**Weekly plan**\nEvery Tuesday",
+   "color": "3"
+  },
+  {
+   "id": "s3",
+   "type": "text",
+   "x": 1110,
+   "y": 380,
+   "width": 330,
+   "height": 170,
+   "text": "**Office account**\nMonthly invoice",
+   "color": "1"
+  },
+  {
+   "id": "rule",
+   "type": "text",
+   "x": 0,
+   "y": 600,
+   "width": 1460,
+   "height": 240,
+   "text": "## Office managers buy reliability, not taste.\nOne late delivery loses the account. Promise the time window first.",
+   "color": "6"
+  },
+  {
+   "id": "g2",
+   "type": "group",
+   "x": -40,
+   "y": 980,
+   "width": 1540,
+   "height": 420,
+   "label": "2 · Who is in the room",
+   "color": "5"
+  },
+  {
+   "id": "l0",
+   "type": "text",
+   "x": 0,
+   "y": 1040,
+   "width": 460,
+   "height": 150,
+   "text": "**Tech office, 40 people**\nTaste box Tue 12:00",
+   "color": "4"
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 500,
+   "y": 1040,
+   "width": 460,
+   "height": 150,
+   "text": "**Law firm, 15 people**\nAsked for a price list",
+   "color": "3"
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 1000,
+   "y": 1040,
+   "width": 460,
+   "height": 150,
+   "text": "**Co-working space**\nNo reply yet"
+  },
+  {
+   "id": "team",
+   "type": "text",
+   "x": 0,
+   "y": 1230,
+   "width": 1460,
+   "height": 130,
+   "text": "**Team:** baker (owner) · one driver · weekend helper",
+   "color": "5"
+  },
+  {
+   "id": "g3",
+   "type": "group",
+   "x": -40,
+   "y": 1500,
+   "width": 1540,
+   "height": 420,
+   "label": "3 · Your call",
+   "color": "1"
+  },
+  {
+   "id": "d0",
+   "type": "text",
+   "x": 0,
+   "y": 1560,
+   "width": 360,
+   "height": 200,
+   "text": "**Price**\n\n45 or 55 per box?",
+   "color": "1"
+  },
+  {
+   "id": "d1",
+   "type": "text",
+   "x": 400,
+   "y": 1560,
+   "width": 360,
+   "height": 200,
+   "text": "**Delivery days**\n\nTuesday only, or Tue + Thu?",
+   "color": "1"
+  },
+  {
+   "id": "notes",
+   "type": "text",
+   "x": 820,
+   "y": 1560,
+   "width": 640,
+   "height": 320,
+   "text": "### ✍️ Your notes\n\nWrite your answers here.\nDouble-click empty space to add a card.",
+   "color": "3"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e-s0-s1",
+   "fromNode": "s0",
+   "fromSide": "right",
+   "toNode": "s1",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "e-s1-s2",
+   "fromNode": "s1",
+   "fromSide": "right",
+   "toNode": "s2",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "e-s2-s3",
+   "fromNode": "s2",
+   "fromSide": "right",
+   "toNode": "s3",
+   "toSide": "left",
+   "toEnd": "arrow"
+  },
+  {
+   "id": "e-s2-d1",
+   "fromNode": "s2",
+   "fromSide": "bottom",
+   "toNode": "d1",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": "decides"
+  }
+ ]
+}

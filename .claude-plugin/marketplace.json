@@ -7,7 +7,7 @@
     {
       "name": "soferdani-skills",
       "source": "./",
-      "description": "Five small skills and one agent-rules template for people who run AI agents on a markdown notes vault: lean canvas, people coach, technical pricing, directive sweep, system design architect."
+      "description": "Six small skills and one agent-rules template for builders who run AI agents on a markdown notes vault: lean canvas, people coach, technical pricing, directive sweep, system design architect, obsidian canvas boards."
     }
   ],
   "description": "Skills for builders who run AI agents on a markdown notes vault."

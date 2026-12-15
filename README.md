@@ -1,6 +1,6 @@
 # soferdani/skills
 
-Five small skills and one rules template for people who run AI agents on a markdown notes vault.
+Six small skills and one rules template for people who run AI agents on a markdown notes vault, including an Obsidian Canvas board builder.
 
 ## Add it
 
@@ -19,6 +19,7 @@ Five small skills and one rules template for people who run AI agents on a markd
 | `people-coach` | Picks 2 or 3 Dale Carnegie principles and writes the exact words to say, plus the sentence to avoid | You must give feedback or have a hard conversation soon |
 | `directive-sweep` | Finds `@claude` instructions you wrote inside notes, does them, marks each one done with a callout | You leave instructions for the agent in your notes |
 | `system-design-architect` | Asks short questions about the product (users, data, money, downtime, team), does the math, and writes a design doc with Mermaid diagrams plus a step-by-step build plan for coding agents | You are about to build an app, or hand one to AI agents, and want the design decided first |
+| `obsidian-canvas` | Builds Obsidian Canvas boards (`.canvas`, JSON Canvas) — project boards, mind maps, idea maps — with live notes, images and color-coded zones, checks the file for broken links and overlaps, and can export one image for Apple Freeform | You want a visual overview of a project in Obsidian without arranging cards by hand |
 
 There is also `templates/AGENT_RULES.template.md`. It holds hard rules, a degraded mode for weaker models, and a recovery guide for an agent that works in a git-backed notes vault. Copy it to your vault root and fill in the settings.
 
